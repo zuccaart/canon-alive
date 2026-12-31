@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Canon Alive — Matthew Zucca. Literature, readings, and new fiction.">
+<title>Canon Alive | Matthew Zucca</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #f2efe8;
+  --white: #faf9f5;
+  --ink: #282421;
+  --muted: #777067;
+  --red: #873a32;
+  --gold: #a68a60;
+  --line: #d9d2c7;
+  --serif: 'EB Garamond', Georgia, serif;
+  --mono: 'DM Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+}
+
+a { color: inherit; }
+
+.wrap {
+  width: min(1120px, calc(100% - 48px));
+  margin: auto;
+}
+
+.topline {
+  background: var(--ink);
+  color: #e8dfd1;
+  padding: 11px 0;
+  font: 10px var(--mono);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.topline .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+header {
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  min-height: 85px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  text-decoration: none;
+  font: 600 32px var(--serif);
+}
+
+.navlinks {
+  display: flex;
+  gap: 25px;
+}
+
+.navlinks a {
+  text-decoration: none;
+  color: var(--muted);
+  font: 10px var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.navlinks a:hover { color: var(--red); }
+
+.hero {
+  padding: 90px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  gap: 75px;
+  align-items: center;
+}
+
+.kicker {
+  color: var(--red);
+  font: 10px var(--mono);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font: 500 clamp(85px, 12vw, 145px)/.77 var(--serif);
+  letter-spacing: -5px;
+  margin: 28px 0;
+}
+
+.hero-description {
+  max-width: 470px;
+  color: var(--muted);
+  font: 25px/1.35 var(--serif);
+}
+
+.hero-photo {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: saturate(.75);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 32px;
+}
+
+.text-link {
+  font: 10px var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--gold);
+}
+
+.text-link:hover { color: var(--red); }
+
+section { padding: 95px 0; }
+
+.section-heading {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 35px;
+  margin-bottom: 45px;
+}
+
+.section-label {
+  color: var(--red);
+  font: 10px var(--mono);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding-top: 12px;
+}
+
+h2 {
+  font: 500 clamp(45px, 6vw, 72px)/.95 var(--serif);
+  letter-spacing: -2px;
+  margin: 0;
+}
+
+.about {
+  background: var(--white);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 75px;
+  align-items: center;
+}
+
+.about-photo {
+  width: 100%;
+  border: 8px solid var(--paper);
+  outline: 1px solid var(--line);
+}
+
+.bio {
+  color: var(--muted);
+  font: 21px/1.6 var(--serif);
+}
+
+.bio-signature {
+  font: italic 30px var(--serif);
+  color: var(--ink);
+  margin-top: 25px;
+}
+
+.books {
+  background: #e7e1d6;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: .75fr 1.25fr;
+  gap: 75px;
+  align-items: center;
+}
+
+.book-image {
+  width: 100%;
+  max-height: 540px;
+  object-fit: contain;
+  box-shadow: 0 15px 35px rgba(0,0,0,.12);
+}
+
+.book-title {
+  font: 500 55px/.9 var(--serif);
+  margin: 15px 0;
+}
+
+.book-byline {
+  color: var(--muted);
+  font: 11px var(--mono);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.epigraph {
+  color: var(--red);
+  font: italic 25px/1.3 var(--serif);
+  margin: 30px 0;
+}
+
+.book-description {
+  color: #5e574e;
+  font: 19px/1.55 var(--serif);
+}
+
+.retailers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 30px;
+}
+
+.retailers a {
+  color: var(--red);
+  font: 10px var(--mono);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 5px;
+}
+
+.next-book {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.next-book .section-label { color: #c4a779; }
+
+.next-book .section-heading {
+  margin-bottom: 50px;
+}
+
+.next-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.concept-image {
+  width: 100%;
+  max-height: 620px;
+  object-fit: contain;
+  background: #39332d;
+  padding: 15px;
+}
+
+.next-copy h3 {
+  font: 500 43px/.98 var(--serif);
+  margin: 0 0 25px;
+}
+
+.next-copy p {
+  color: #c9c0b4;
+  font: 20px/1.55 var(--serif);
+}
+
+.next-copy em { color: #eee2d1; }
+
+.readings {
+  background: var(--white);
+}
+
+.reading-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.reading-card {
+  padding: 35px;
+  border: 1px solid var(--line);
+}
+
+.reading-card h3 {
+  font: 36px var(--serif);
+  margin: 15px 0;
+}
+
+.reading-card p {
+  color: var(--muted);
+  font: 19px/1.5 var(--serif);
+}
+
+.follow {
+  background: #ded5c7;
+  padding: 75px 0;
+}
+
+.follow-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.button {
+  background: var(--red);
+  color: white;
+  padding: 17px 24px;
+  text-decoration: none;
+  font: 10px var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.button:hover {
+  background: transparent;
+  color: var(--red);
+  outline: 1px solid var(--red);
+}
+
+footer {
+  background: var(--ink);
+  color: #c9c0b4;
+  padding: 30px 0;
+  font: 10px var(--mono);
+  letter-spacing: 1px;
+}
+
+footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+@media(max-width: 760px) {
+  .wrap { width: calc(100% - 36px); }
+
+  .topline .wrap { font-size: 8px; }
+
+  .nav {
+    flex-direction: column;
+    padding: 20px 0;
+    gap: 15px;
+  }
+
+  .navlinks {
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .navlinks a { font-size: 8px; }
+
+  .hero { padding: 60px 0; }
+
+  .hero-grid,
+  .about-grid,
+  .book-grid,
+  .next-grid,
+  .reading-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .hero-photo { height: 420px; }
+
+  h1 { font-size: 100px; }
+
+  section { padding: 65px 0; }
+
+  .section-heading {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .book-title { font-size: 47px; }
+
+  .follow-inner,
+  footer .wrap {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topline">
+  <div class="wrap">
+    <span>Literature · Readings · Fiction</span>
+    <span>Matthew Zucca · Dijon, France</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">Canon Alive</a>
+    <nav class="navlinks">
+      <a href="#about">Author</a>
+      <a href="#books">Books</a>
+      <a href="#next">In progress</a>
+      <a href="#readings">Readings</a>
+      <a href="#follow">Follow</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">A literary project by Matthew Zucca</div>
+      <h1>Canon<br>Alive.</h1>
+      <p class="hero-description">
+        Reading the old books. Making new ones.
+        Keeping the great conversation alive.
+      </p>
+      <div class="links">
+        <a class="text-link" href="#books">Explore the books</a>
+        <a class="text-link" href="#readings">Discover the readings</a>
+      </div>
+    </div>
+
+    <img class="hero-photo"
+         src="images/matthew-zucca.jpg"
+         alt="Matthew Zucca in Dijon">
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <img class="about-photo"
+         src="images/matthew-zucca.jpg"
+         alt="Matthew Zucca">
+
+    <div>
+      <div class="kicker">The author</div>
+      <h2>Matthew<br>Zucca</h2>
+
+      <div class="bio">
+        <p>
+          Matthew Zucca was born and raised in Stratford,
+          Ontario. He holds an MA from the University of
+          Ottawa and now lives in Dijon, France.
+        </p>
+
+        <p>
+          Canon Alive is a place for literary readings,
+          reflections on the Western canon, and the
+          development of new fiction.
+        </p>
+
+        <p>
+          Its purpose is to revisit old stories, explore
+          their possibilities, and encourage an even
+          greater love of literature.
+        </p>
+
+        <div class="bio-signature">Matthew Zucca</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="books" id="books">
+  <div class="wrap book-grid">
+
+    <div>
+      <img class="book-image"
+           src="images/misericorde-cover.jpg"
+           alt="Miséricorde: Ancient Greeks Ignored">
+    </div>
+
+    <div>
+      <div class="kicker">The book · 2026 · 160 pages</div>
+
+      <h2 class="book-title">
+        Miséricorde:<br>Ancient Greeks Ignored
+      </h2>
+
+      <div class="book-byline">Matthew Zucca</div>
+
+      <p class="epigraph">
+        "I will tell you a story of Ithaca as might be seen
+        from Hades." — Calypso
+      </p>
+
+      <div class="book-description">
+        <p>
+          A misericorde is used to end the suffering
+          of dying combatants.
+        </p>
+
+        <p>
+          In four interlocking retellings, mercy is
+          systematically removed from ancient Greek
+          stories by asking:
+        </p>
+
+        <p>
+          What if Odysseus doesn't return?<br>
+          What if Elektra isn't virtuous?<br>
+          What if Socrates is a fraud?<br>
+          What if Bacchus can't be appeased?
+        </p>
+
+        <p>
+          This is a negative argument: a trap for God
+          built from lies, vengeance, satire, and ecstasy.
+        </p>
+
+        <p>
+          An autopsy of a world stripped of mercy.
+        </p>
+      </div>
+
+      <div class="retailers">
+        <a href="https://www.amazon.fr/gp/search?index=books&linkCode=qs&keywords=9781067537500">Amazon France</a>
+        <a href="https://www.amazon.com/gp/search?index=books&linkCode=qs&keywords=9781067537500">Amazon US</a>
+        <a href="https://www.decitre.fr/recherche/resultat.aspx?criteres=1067537503+&typeCritere=EI">Decitre</a>
+        <a href="https://www.librairiedialogues.fr/livre/1067537503/">Dialogues</a>
+        <a href="https://www.fnac.com/advanced/book.do?isbn=1067537503">FNAC</a>
+        <a href="https://www.mollat.com/livres/livre-9781067537500.html">Mollat</a>
+        <a href="https://www.ombres-blanches.fr/pub/livres/fiche_det.php?isbn=1067537503">Ombres-Blanches</a>
+        <a href="https://www.sauramps.com/rubrique.php3?id_rubrique=4914&I=1067537503&F=N&choix=fiche">Sauramps</a>
+        <a href="https://books.google.fr/books?id=s1Z90gEACAAJ&sitesec=buy">Google Books</a>
+        <a href="https://worldcat.org/isbn/1067537503">Find in a library</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="next-book" id="next">
+  <div class="wrap">
+
+    <div class="section-heading">
+      <div class="section-label">In progress</div>
+      <div>
+        <h2>The next book.</h2>
+      </div>
+    </div>
+
+    <div class="next-grid">
+
+      <img class="concept-image"
+           src="images/next-book-concept.jpg"
+           alt="Cover concept for the next novel">
+
+      <div class="next-copy">
+        <h3>A journey through Roman and Medieval literature.</h3>
+
+        <p>
+          My next book is being built off the plot of
+          Apuleius's <em>Golden Ass</em>, centered on the
+          story of Kriemhild and Siegfried in the
+          <em>Nibelungenlied</em>.
+        </p>
+
+        <p>
+          Hoping to inspire mankind, Uriel, a severe but
+          divine tour guide, has been given creative
+          license to revisit the storied life of Lucius
+          after he suffers the misfortune due to anyone
+          who prays for a great story to tell.
+        </p>
+
+        <p>
+          My aim is to present, explore, twist, complicate,
+          and puzzle-ify the structure of some of the
+          prized Roman and Medieval classics so they might
+          inspire an even greater love of literature.
+        </p>
+
+        <p>
+          Notes, scenes, and experiments will appear
+          here as the work develops.
+        </p>
+
+        <a class="text-link"
+           href="https://www.patreon.com/cw/CanonAlive"
+           style="color:#e8dfd1">
+           Follow the writing on Patreon
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="readings" id="readings">
+  <div class="wrap">
+
+    <div class="section-heading">
+      <div class="section-label">The readings</div>
+      <div>
+        <h2>Old words, read aloud.</h2>
+      </div>
+    </div>
+
+    <div class="reading-grid">
+
+      <article class="reading-card">
+        <div class="kicker">Listen & watch</div>
+        <h3>Canon Alive on YouTube</h3>
+        <p>
+          Readings and recordings of works from
+          the literary and philosophical inheritance.
+        </p>
+        <a class="text-link"
+           href="https://www.youtube.com/@canonalive">
+           Visit the channel
+        </a>
+      </article>
+
+      <article class="reading-card">
+        <div class="kicker">Follow the work</div>
+        <h3>Notes from the desk</h3>
+        <p>
+          Scenes, reflections, literary experiments,
+          calligraphy, and progress on the next book.
+        </p>
+        <a class="text-link"
+           href="https://www.patreon.com/cw/CanonAlive">
+           Read on Patreon
+        </a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="follow" id="follow">
+  <div class="wrap follow-inner">
+    <div>
+      <div class="kicker">Stay in the conversation</div>
+      <h2>Follow Canon Alive as the work unfolds.</h2>
+    </div>
+
+    <a class="button"
+       href="https://www.patreon.com/cw/CanonAlive">
+       Visit Canon Alive on Patreon
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Canon Alive · Matthew Zucca</span>
+    <span>Dijon, France · 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
